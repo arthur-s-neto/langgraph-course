@@ -14,7 +14,10 @@ from langchain_openai import ChatOpenAI
 
 from schemas import AnswerQuestion, ReviseAnswer
 
-llm = ChatOpenAI(model="gpt-6.2-sol")
+from dell_ai_util import DellAI
+
+#llm = ChatOpenAI(model="gpt-6.2-sol")
+llm = DellAI.ChatOpenAI(model="gpt-oss-20b")
 parser = JsonOutputToolsParser(return_id=True)
 parser_pydantic = PydanticToolsParser(tools=[AnswerQuestion])
 
