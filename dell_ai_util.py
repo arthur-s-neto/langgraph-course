@@ -144,7 +144,7 @@ class DellAI:
         return client
 
     @classmethod
-    def OpenAIEmbeddings(cls, model=None, show_progress_bar=False, chunk_size=50, retry_min_seconds=10):
+    def OpenAIEmbeddings(cls, model=None, show_progress_bar=False, chunk_size=32, retry_min_seconds=10):
         """
         Create and return an OpenAIEmbeddings client for Dell AIA.
         
