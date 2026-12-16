@@ -1,3 +1,6 @@
+import os
+print(f"Executing: {os.path.basename(__file__)}")
+
 from typing import Any, Dict
 
 from graph.state import GraphState

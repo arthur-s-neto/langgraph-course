@@ -1,4 +1,6 @@
 import os
+print(f"Executing: {os.path.basename(__file__)}")
+
 from aia_auth import auth
 from dotenv import load_dotenv
 

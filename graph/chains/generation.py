@@ -1,11 +1,14 @@
+import os
+print(f"Executing: {os.path.basename(__file__)}")
+
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 
-from dell_ai_util import DellAI
+from dell_ai_util import ChatDellAI
 
 #llm = ChatOpenAI(model="gpt-6.2-sol")
-llm = DellAI.ChatOpenAI(model="gpt-oss-20b")
+llm = ChatDellAI(model="gpt-oss-20b")
 
 # Inline equivalent of hub.pull("rlm/rag-prompt") — the hub module was removed
 # from the langchain package, and pulling public prompts now requires a

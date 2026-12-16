@@ -1,10 +1,13 @@
+import os
+print(f"Executing: {os.path.basename(__file__)}")
+
 from typing import Literal
 
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
-from dell_ai_util import DellAI
+from dell_ai_util import ChatDellAI
 
 class RouteQuery(BaseModel):
     """Route a user query to the most relevant datasource."""
@@ -16,7 +19,7 @@ class RouteQuery(BaseModel):
 
 
 #llm = ChatOpenAI(model="gpt-6.2-sol")
-llm = DellAI.ChatOpenAI(model="gpt-oss-20b")
+llm = ChatDellAI(model="gpt-oss-20b")
 
 structured_llm_router = llm.with_structured_output(RouteQuery)
 

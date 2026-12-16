@@ -1,3 +1,6 @@
+import os
+print(f"Executing: {os.path.basename(__file__)}")
+
 from graph.nodes.generate import generate
 from graph.nodes.grade_documents import grade_documents
 from graph.nodes.retrieve import retrieve

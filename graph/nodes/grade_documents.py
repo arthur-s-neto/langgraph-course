@@ -1,3 +1,6 @@
+import os
+print(f"Executing: {os.path.basename(__file__)}")
+
 from typing import Any, Dict
 
 from graph.chains.retrieval_grader import retrieval_grader
@@ -22,7 +25,10 @@ def grade_documents(state: GraphState) -> Dict[str, Any]:
 
     filtered_docs = []
     web_search = False
+    doc_index=0
     for d in documents:
+        doc_index += 1
+        print(f"---CHECKING DOCUMENT {doc_index}---")
         score = retrieval_grader.invoke(
             {"question": question, "document": d.page_content}
         )

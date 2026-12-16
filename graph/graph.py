@@ -1,3 +1,6 @@
+import os
+print(f"Executing: {os.path.basename(__file__)}")
+
 from dotenv import load_dotenv
 from langgraph.graph import END, StateGraph
 

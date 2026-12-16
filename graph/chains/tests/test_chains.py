@@ -1,3 +1,6 @@
+import os
+print(f"Executing: {os.path.basename(__file__)}")
+
 from pprint import pprint
 
 from dotenv import load_dotenv

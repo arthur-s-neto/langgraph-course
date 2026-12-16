@@ -1,10 +1,13 @@
+import os
+print(f"Executing: {os.path.basename(__file__)}")
+
 from dotenv import load_dotenv
 from langchain_chroma import Chroma
 from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_unstructured import UnstructuredLoader
 
-from dell_ai_util import DellAI
+from dell_ai_util import DellAIEmbeddings
 
 load_dotenv()
 
@@ -31,7 +34,7 @@ doc_splits = text_splitter.split_documents(docs_list)
 #     documents=doc_splits,
 #     collection_name="rag-chroma",
 #     #embedding=OpenAIEmbeddings(),
-#     embedding=DellAI.OpenAIEmbeddings(),
+#     embedding=DellAIEmbeddings(),
 #     persist_directory="./.chroma",
 # )
 
@@ -39,5 +42,5 @@ retriever = Chroma(
     collection_name="rag-chroma",
     persist_directory="./.chroma",
     #embedding_function=OpenAIEmbeddings(),
-    embedding_function=DellAI.OpenAIEmbeddings(),
+    embedding_function=DellAIEmbeddings(),
 ).as_retriever()

@@ -1,9 +1,12 @@
+import os
+print(f"Executing: {os.path.basename(__file__)}")
+
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableSequence
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
-from dell_ai_util import DellAI
+from dell_ai_util import ChatDellAI
 
 class GradeAnswer(BaseModel):
 
@@ -13,7 +16,7 @@ class GradeAnswer(BaseModel):
 
 
 #llm = ChatOpenAI(model="gpt-6.2-sol")
-llm = DellAI.ChatOpenAI(model="gpt-oss-20b")
+llm = ChatDellAI(model="gpt-oss-20b")
 
 structured_llm_grader = llm.with_structured_output(GradeAnswer)
 
